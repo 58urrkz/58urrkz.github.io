@@ -100,8 +100,15 @@ if (scene) {
     clearInterval(timer);
     if(expanded)focusLayer(0);
   });
-  if(!mobile.matches&&!reduce.matches&&location.protocol!=='file:'&&window.WebGL2RenderingContext){
+  const architecture=scene.closest('details');
+  let webglRequested=false;
+  function loadWebGL(){
+    if(webglRequested||mobile.matches||reduce.matches||location.protocol==='file:'||!window.WebGL2RenderingContext)return;
+    if(architecture&&!architecture.open)return;
+    webglRequested=true;
     const script=document.createElement('script');script.src='rig.bundle.js';script.async=true;
     document.head.append(script);
   }
+  architecture?.addEventListener('toggle',loadWebGL);
+  loadWebGL();
 }

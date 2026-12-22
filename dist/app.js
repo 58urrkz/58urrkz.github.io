@@ -18,13 +18,17 @@ let draw=()=>{};
 try { en=localStorage.getItem('yk-lang')==='en' } catch {}
 const bilingual=[...document.querySelectorAll('[data-en]')];
 bilingual.forEach(node=>node.dataset.zh=node.textContent);
+const bilingualImages=[...document.querySelectorAll('[data-alt-en]')];
+bilingualImages.forEach(node=>node.dataset.altZh=node.alt);
 function translate(){
   root.lang=t('zh-CN','en');
   bilingual.forEach(node=>node.textContent=t(node.dataset.zh,node.dataset.en));
+  bilingualImages.forEach(node=>node.alt=t(node.dataset.altZh,node.dataset.altEn));
   $('#lang').textContent=t('EN','中文');
   $('#lang').ariaLabel=t('Switch to English','切换至中文');
   if($('.resume')) $('.resume').href=pdf();
   toggle.ariaLabel=t('导航','Navigation');
+  nav.ariaLabel=t('主导航','Primary navigation');
   $('.close').ariaLabel=t('关闭','Close');
   $('#theme').ariaLabel=t('切换深浅模式','Toggle color theme');
   $('#command').ariaLabel=t('快捷命令 Ctrl+K','Commands Ctrl+K');
@@ -54,14 +58,19 @@ toggle.onclick = () => menu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!toggle.contains(e.target)) menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') menu(false)});
 
-const links = [...nav.querySelectorAll('a')];
+const links = [...document.querySelectorAll('.site-header a[data-nav]')];
+const sections = main ? [] : ['#projects','#about'].map(hash=>$(hash));
 function highlight(){
-  const sections=links.filter(a=>a.hash);
-  const active=main ? here==='brief'?links[5]:links[['seatlock','trade'].includes(here)?1:here==='lab'?2:here==='resume'?4:3]
-    : sections.filter(a=>$(a.hash).getBoundingClientRect().top<=150).at(-1);
+  let active;
+  if(main){
+    active={seatlock:'projects',trade:'projects',lab:'lab',brief:'brief',resume:'brief'}[here]||'notes';
+  }else{
+    active=sections.filter(section=>section.getBoundingClientRect().top<=150).at(-1)?.id;
+  }
   for (const a of links){
-    a.classList.toggle('current',a===active);
-    if(a===active) a.setAttribute('aria-current','location');
+    const selected=a.dataset.nav===active;
+    a.classList.toggle('current',selected);
+    if(selected) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
 }
