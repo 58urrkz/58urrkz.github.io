@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264">
+<defs><filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="white" opacity=".65"/></pattern>
+<linearGradient id="bg" x2="1" y2=".5"><stop offset="0" stop-color="#e6faf8"/><stop offset="0.5" stop-color="#cef7ef"/><stop offset="1" stop-color="#9de5d6"/></linearGradient><linearGradient id="left" x1=".3" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#a6fff0"/><stop offset="0.5" stop-color="#4ae8c9"/><stop offset="1" stop-color="#15c59e"/></linearGradient><linearGradient id="right" x2="1" y2=".5"><stop offset="0" stop-color="#0da88c"/><stop offset="0.5" stop-color="#008577"/><stop offset="1" stop-color="#38d5a9"/></linearGradient><linearGradient id="top" x1=".3" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#e6fffe"/><stop offset="1" stop-color="#68f6d0"/></linearGradient><linearGradient id="shine" x1=".3" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#00957e"/><stop offset="0.5" stop-color="#0bf5bb"/><stop offset="1" stop-color="#008480"/></linearGradient>
+<g id="box" stroke="#c3fff3" stroke-width="1.5" stroke-linejoin="round">
+<path d="M-58 0L0 -30L58 0V65L0 95L-58 65Z" fill="url(#right)"/>
+<path d="M-58 0L0 30V95L-58 65Z" fill="url(#left)"/>
+<path d="M-58 0L0 -30L58 0L0 30Z" fill="url(#top)"/>
+<path d="M-50 0L0 -25L50 0L0 25Z" fill="none"/>
+<path d="M-58 65L0 35L58 65M0 35V-30" fill="none" stroke="#008573" opacity=".22"/>
+<path d="M-53 9L-5 34V85L-53 60Z" fill="none" opacity=".6"/></g></defs>
+<rect width="600" height="264" fill="url(#bg)"/><rect width="600" height="264" fill="url(#dots)"/><ellipse cx="423" cy="206" rx="134" ry="30" filter="url(#soft)" fill="#0da891" opacity=".45"/>
+<g transform="translate(423 168) scale(1.15 .92)">
+<use href="#box" y="-75"/><use href="#box" x="-63" y="-41"/><use href="#box" x="63" y="-41"/><use href="#box" y="-7"/>
+<use href="#box" y="-131"/><path d="M-43 -108L-17 -95V-84L-43 -97Z" fill="white"/><path d="M-12 -102L-39 -116L-39 -122L-12 -108Z" fill="white"/>
+<use href="#box" transform="translate(123 -103) scale(.35)"/><use href="#box" transform="translate(-111 -125) scale(.23)"/></g></svg>

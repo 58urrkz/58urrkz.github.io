@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="尹康的 Go 后端开发作品集。通过演出购票和交易平台，展示并发控制、异步支付和结算实践。">
+<title>事务发件箱与支付 · 尹康</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="third.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="尹康 · Go 后端开发作品集">
+<meta property="og:description" content="从并发抢座到交易结算，查看 Go 源码、工程实践与实验记录。">
+<meta property="og:image" content="https://58urrkz.github.io/share.png">
+<script defer src="app.js"></script>
+<script defer src="server.js"></script>
+<script defer src="notes.js"></script></head>
+<body data-page="outbox">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1a9.1 9.1 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h6l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M19 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4M18 17v4M8 7h6"/></symbol>
+<symbol id="cmd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3ZM12 14l4-6"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></symbol>
+<symbol id="test" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M8 14h8"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="index.html#home"><img src="mark.svg" width="38" height="34" alt=""><span data-en="Yin Kang">尹康</span></a>
+<nav id="nav">
+<a href="index.html#home" data-en="Home">首页</a>
+<a href="index.html#projects" data-en="Projects">精选项目</a>
+<a href="lab.html" data-en="Lab">实验室</a>
+<a href="notes.html" data-en="Notes">技术笔记</a>
+<a href="index.html#about" data-en="About">关于我</a>
+<a href="brief.html" data-en="Quick view">求职速览</a>
+</nav>
+<div class="tools">
+<button id="command" aria-label="快捷命令 Ctrl+K" title="Ctrl + K"><svg><use href="#cmd"/></svg></button>
+<button id="lang" aria-label="Switch to English">EN</button>
+<button id="theme" aria-label="切换深浅模式"><svg><use href="#moon"/></svg></button>
+<button class="btn contact" data-open="contact"><svg><use href="#mail"/></svg><span data-en="Contact">联系我</span></button>
+<button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="导航"><svg><use href="#menu"/></svg></button>
+</div></div></header>
+<main id="page" class="wrap"></main>
+<footer><div class="wrap bar"><a class="brand" href="index.html#home"><img src="mark.svg" alt="" width="32"><span data-en="Yin Kang">尹康</span></a><button class="ask" data-en="Q&amp;A">作品问答</button><a href="resume.html" data-en="Résumé">在线简历</a><a class="footer-git" href="https://github.com/58urrkz" target="_blank" rel="noopener noreferrer">GitHub</a>
+<button class="btn contact" data-open="contact"><svg><use href="#mail"/></svg><span data-en="Contact">联系我</span></button></div></footer>
+<dialog aria-labelledby="title"><div class="sheet"><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="body"></div></div></dialog>
+</body></html>

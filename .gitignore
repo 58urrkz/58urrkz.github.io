@@ -1,0 +1,4 @@
+labserver/*.exe
+labserver/yk-lab
+node_modules/
+.env

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="尹康的 Go 后端开发作品集。通过演出购票和交易平台，展示并发控制、异步支付和结算实践。">
+<title>尹康 · Go 后端开发者</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="third.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="尹康 · Go 后端开发作品集">
+<meta property="og:description" content="从并发抢座到交易结算，查看 Go 源码、工程实践与实验记录。">
+<meta property="og:image" content="https://58urrkz.github.io/share.png">
+<script defer src="app.js"></script>
+<script defer src="server.js"></script>
+</head>
+<body data-page="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1a9.1 9.1 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h6l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M19 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4M18 17v4M8 7h6"/></symbol>
+<symbol id="cmd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3ZM12 14l4-6"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></symbol>
+<symbol id="test" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M8 14h8"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="mark.svg" width="38" height="34" alt=""><span data-en="Yin Kang">尹康</span></a>
+<nav id="nav">
+<a href="#home" class="current" data-en="Home">首页</a>
+<a href="#projects" data-en="Projects">精选项目</a>
+<a href="lab.html" data-en="Lab">实验室</a>
+<a href="notes.html" data-en="Notes">技术笔记</a>
+<a href="#about" data-en="About">关于我</a>
+<a href="brief.html" data-en="Quick view">求职速览</a>
+</nav>
+<div class="tools">
+<button id="command" aria-label="快捷命令 Ctrl+K" title="Ctrl + K"><svg><use href="#cmd"/></svg></button>
+<button id="lang" aria-label="Switch to English">EN</button>
+<button id="theme" aria-label="切换深浅模式"><svg><use href="#moon"/></svg></button>
+<button class="btn contact" data-open="contact"><svg><use href="#mail"/></svg><span data-en="Contact">联系我</span></button>
+<button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="导航"><svg><use href="#menu"/></svg></button>
+</div></div></header>
+<main>
+<section id="home">
+<div class="wrap hero">
+<div class="intro">
+<div class="status" data-en="Go internships · 2027 graduate roles">2027 届 · 寻找 Go 后端开发实习</div>
+<h1>Hi, I’m <span data-en="Yin Kang.">尹康.</span></h1>
+<h2 data-en="Go Backend Developer">Go 后端开发者</h2>
+<p data-en="I build ticketing and trading services in Go, from reserving a single seat under load to crediting each payment exactly once.">我用 Go 开发票务和交易系统，关注高并发下的两个问题。怎样避免重复锁座？怎样保证每笔款只入账一次？</p>
+<div class="actions">
+<a class="btn primary" href="#projects"><svg><use href="#folder"/></svg><span data-en="Projects">查看项目</span></a>
+<a class="btn resume" href="Yin-Kang-zh.pdf" download><svg><use href="#download"/></svg><span data-en="Résumé">下载简历</span></a>
+<a href="https://github.com/58urrkz" class="social" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M8 21v-4c-4 1-4-2-6-3m14 7v-4a4 4 0 0 0-1-2c3-.5 6-1.5 6-6a5.5 5.5 0 0 0-1.6-3.8A5 5 0 0 0 19 1.8S17.5 1.5 15 3a13 13 0 0 0-6 0C6.5 1.5 5 1.8 5 1.8a5 5 0 0 0-.4 3.4A5.5 5.5 0 0 0 3 9c0 4.5 3 5.5 6 6a4 4 0 0 0-1 2"/></svg></a>
+<a class="social" href="mailto:yinkang.mail@gmail.com" aria-label="Email"><svg><use href="#mail"/></svg></a>
+</div>
+<div class="toolbelt"><span>Go</span><span>Gin</span><span>go-zero</span><span>MySQL</span><span>Redis</span><span>Docker</span></div></div>
+<button class="scene" aria-pressed="false" aria-label="展开服务器架构">
+<img class="poster" src="server.svg" alt="" fetchpriority="high">
+<span class="space" aria-hidden="true"></span>
+<span class="hint" data-en="Explore layers">点击展开架构</span></button>
+<div id="layers" hidden><button data-layer="0">Go</button><button data-layer="1">Redis</button><button data-layer="2">MySQL</button><button data-layer="3" data-en="Trace a request">模拟请求</button><p id="layerInfo" aria-live="polite"></p></div>
+</div></section>
+<div class="results"><div class="wrap">
+<a href="seatlock.html#benchmark"><i><svg><use href="#users"/></svg></i><div><b>50<small> VUs</small></b><span data-en="k6 virtual users">k6 并发用户</span></div></a>
+<a href="seatlock.html#benchmark"><i><svg><use href="#speed"/></svg></i><div><b>23.58<small> ms</small></b><span data-en="Seat hold P95">单座锁座 P95</span></div></a>
+<a href="seatlock.html#benchmark"><i><svg><use href="#shield"/></svg></i><div><b>0<small></small></b><span data-en="Duplicate holds">单座重复锁座</span></div></a>
+<a href="trade.html#tests"><i><svg><use href="#test"/></svg></i><div><b>7<small> / 7</small></b><span data-en="Selected tests passed">饰界单元测试</span></div></a>
+</div></div>
+<section class="wrap block" id="projects">
+<h2 class="heading"><span data-en="Selected Projects">精选项目</span><small>Selected Projects</small></h2>
+<div class="cards">
+<article>
+<a class="cover" href="seatlock.html"><img loading="lazy" src="seatmap.png" alt="SeatLock 选座界面"></a>
+<div class="copy"><div class="projectLabel"><strong>SeatLock</strong><span data-en="Ticket booking">演出购票系统</span></div><small data-en="December 2026">2026 年 12 月</small><h3 data-en="One seat, 50 concurrent buyers">50 人同时抢一个座位，谁能出票？</h3>
+<p data-en="In a 10-second k6 test with 50 virtual users, only one order held the seat. P95 latency was 23.58 ms, with no duplicate holds.">用 k6 模拟 50 个虚拟用户持续抢座 10 秒。最终只有 1 笔有效锁座订单，重复锁座 0 次，锁座请求 P95 为 23.58 ms。</p>
+<div class="tags"><span>Go</span><span>Gin</span><span>MySQL</span><span>Redis</span><span>k6</span></div>
+<div class="case-actions"><a class="detail" href="seatlock.html" data-en="Explore SeatLock">项目详情</a><a href="seatlock.html#reader" data-en="Read Go source">阅读源码</a><a href="lab.html#trace" data-en="Replay">实测回放</a></div></div>
+</article>
+<article>
+<a class="cover" href="trade.html" aria-label="CS2"><img loading="lazy" src="trade.svg" alt=""></a>
+<div class="copy"><div class="projectLabel"><strong data-en="Shijie CS2">饰界 CS2</strong><span data-en="Trading & rentals">饰品交易与租赁平台</span></div><small data-en="Personal project · Dec 1–10, 2026">个人项目 · 2026.12.01 – 2026.12.10</small><h3 data-en="Two requests, one settlement">两次确认收货，如何避免重复入账？</h3>
+<p data-en="Match listings by price in Redis and settle payments, deposits and rental returns in MySQL transactions.">用 Redis 按价格撮合挂单，在 MySQL 事务中完成租赁归还、买断结算与余额更新。</p>
+<div class="tags"><span>Go</span><span>go-zero</span><span>MySQL</span><span>Redis</span><span>JWT</span></div>
+<div class="case-actions"><a class="detail" href="trade.html" data-en="Explore Shijie CS2">项目详情</a><a href="lab.html#market" data-en="Order book">挂单撮合</a><a href="lab.html#ledger" data-en="Rollback">事务回滚</a></div></div>
+</article>
+</div></section>
+<section class="wrap labstrip">
+<div><h2 data-en="Backend Lab">后端实验室</h2><p data-en="Replay a Go concurrency test or explore matching and rollback.">回放 Go 并发实测，体验同价挂单撮合与事务回滚。</p></div>
+<a class="btn primary" href="lab.html"><svg><use href="#test"/></svg><span data-en="Try the lab">进入实验室</span></a>
+</section>
+<section id="about" class="wrap block">
+<h2 class="heading"><span data-en="About Me">关于我</span><small>About Me</small></h2>
+<div class="about-grid">
+<div class="education">
+<small data-en="2024 – June 2027 (expected)">2024 – 2027.06（预计毕业）</small>
+<h3 data-en="Hunan Sany Polytechnic College">湖南三一工业职业技术学院</h3>
+<strong data-en="Software Technology">软件技术专业</strong>
+<p data-en="In SeatLock, I checked whether declined payments released seats and successful payments issued just one ticket. In Shijie CS2, I compared API responses with the MySQL ledger to verify seller credits.">我做后端开发时，会特别关注接口返回之后，数据库里实际发生了什么。在 SeatLock 中，我验证拒付后座位能否重新出售。在饰界 CS2 中，我对照接口返回和 MySQL 流水，核对卖家是否只收到一笔款项。</p>
+<button class="mini ask" data-en="Ask about my work">向作品集提问</button>
+<div class="links"><a href="mailto:yinkang.mail@gmail.com">yinkang.mail@gmail.com</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/58urrkz">GitHub</a></div>
+</div>
+<dl class="skills">
+<div><dt data-en="Go services">Go 服务开发</dt><dd data-en="Gin, go-zero, REST APIs, request validation, JWT and frontend integration">Gin、go-zero、REST API、参数校验、JWT 鉴权与前后端联调</dd></div>
+<div><dt data-en="Storage">数据库与缓存</dt><dd data-en="MySQL transactions and row locks, Redis ZSet and Lua asset locks">MySQL 事务与行锁、Redis ZSet 挂单排序与 Lua 资产锁</dd></div>
+<div><dt data-en="Testing">测试与联调</dt><dd data-en="Docker Compose, k6 load tests and PowerShell regression tests">Docker Compose 本地环境、k6 压测与 PowerShell 回归测试</dd></div>
+<div><dt data-en="AI tools">AI 工具应用</dt><dd data-en="GPT and DeepSeek for design reviews, Codex and Google Antigravity for debugging, Tencent WorkBuddy for documentation">用 GPT、DeepSeek 分析方案，借助 Codex、Google Antigravity 排查问题，用腾讯 WorkBuddy 整理文档</dd></div>
+</dl>
+</div></section>
+<section class="wrap block milestones">
+<div><h2 data-en="Timeline">成长时间轴</h2>
+<ol class="history"><li><time>2024</time><span data-en="Began studying Software Technology">就读软件技术专业</span></li><li><time>2026.12.01 – 12.10</time><span data-en="Built the Shijie CS2 trading and rental backend">开发饰界 CS2 交易与租赁平台</span></li><li><time>2026.12</time><span data-en="Reworked SeatLock and verified concurrent holds">改造 SeatLock 购票后端，完成并发锁座验收</span></li><li><time>2027.06</time><span data-en="Expected graduation">预计毕业</span></li></ol></div>
+<div><h2 data-en="GitHub activity">GitHub 项目动态</h2>
+<a href="https://github.com/58urrkz/Ticketing-System/commits" class="feed-link" target="_blank" rel="noopener">58urrkz / Ticketing-System</a>
+<div class="feed"><a href="https://github.com/58urrkz/Ticketing-System/commit/5681d17150f06e706a365af0e604613d46591294" target="_blank" rel="noopener"><time>12-19</time><span data-en="Document the Go startup and deployment">更新 Go 启动与部署文档</span><code>5681d17</code></a><a href="https://github.com/58urrkz/Ticketing-System/commit/0a03817d9528fcef52b9d427a7a1afa2c5288b60" target="_blank" rel="noopener"><time>12-19</time><span data-en="Use Go for the default SeatLock runtime">将 Go 设为默认运行环境</span><code>0a03817</code></a><a href="https://github.com/58urrkz/Ticketing-System/commit/c058a4e9833f981f13ef3a95aa18f95d94bf0b57" target="_blank" rel="noopener"><time>12-14</time><span data-en="Prepare v1.0.0 simulated payment release">准备模拟支付版本 v1.0.0</span><code>c058a4e</code></a><a href="https://github.com/58urrkz/Ticketing-System/commit/7354acc5043f4689b4dbce364ea2fa5b9917ccbc" target="_blank" rel="noopener"><time>12-14</time><span data-en="Pin Playwright CI to Ubuntu 24.04">固定 Playwright 持续集成环境</span><code>7354acc</code></a></div><small data-en="Snapshot from December 19, 2026">公开提交记录 · 更新于 2026.12.19</small></div>
+</section>
+<section class="wrap block" id="notes">
+<h2 class="heading"><span data-en="Engineering Notes">技术笔记</span><small>Engineering Notes</small></h2>
+<div class="notes">
+<a href="conflict.html"><svg><use href="#book"/></svg><span data-en="Why a 409 response can be a successful test">抢票压测中，为什么 409 也可能是预期结果？</span><small>k6 / HTTP</small></a>
+<a href="outbox.html"><svg><use href="#book"/></svg><span data-en="Keeping orders and payment events in sync">订单写入成功，支付事件却丢了怎么办？</span><small>MySQL / Outbox</small></a>
+<a href="matching.html"><svg><use href="#book"/></svg><span data-en="What happens when two buyers claim one listing?">两个买家同时选中一条挂单，谁能下单？</span><small>Redis / ZSet</small></a>
+<a href="review.html"><svg><use href="#book"/></svg><span data-en="How I verify AI-assisted changes">用 Codex 梳理支付流程后，我怎样验证结果？</span><small>AI / Testing</small></a>
+</div></section>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="#home"><img src="mark.svg" alt="" width="32"><span data-en="Yin Kang">尹康</span></a><button class="ask" data-en="Q&amp;A">作品问答</button><a href="resume.html" data-en="Résumé">在线简历</a><a class="footer-git" href="https://github.com/58urrkz" target="_blank" rel="noopener noreferrer">GitHub</a>
+<button class="btn contact" data-open="contact"><svg><use href="#mail"/></svg><span data-en="Contact">联系我</span></button></div></footer>
+<dialog aria-labelledby="title"><div class="sheet"><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="body"></div></div></dialog>
+</body></html>
